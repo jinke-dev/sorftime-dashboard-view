@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sorftime OS · 市场部中枢</title>
+  <link rel="stylesheet" href="./assets/styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Fixed Warm Linen Sidebar (232px) -->
+    <aside class="sidebar" aria-label="主导航侧栏">
+      <div class="sb-brand">
+        <div class="sb-brand-left">
+          <div class="sb-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none">
+              <rect x="1.5" y="1.5" width="21" height="21" rx="4" fill="#181816"/>
+              <path d="M6.8 14.8L10.3 11L13.3 13.7L17.4 8.8" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="17.4" cy="8.8" r="1.4" fill="#0D7C66"/>
+            </svg>
+          </div>
+          <div class="sb-brand-text">
+            <span class="sb-brand-name">Sorftime OS</span>
+            <span class="sb-brand-sub">市场部中枢</span>
+          </div>
+        </div>
+        <button class="btn-icon sb-refresh-btn" id="btn-refresh-all" type="button" title="刷新全部数据" aria-label="刷新全部数据">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M13.2 8a5.2 5.2 0 1 1-1.5-3.7L13.5 6"/>
+            <path d="M13.5 2.6V6h-3.4"/>
+          </svg>
+        </button>
+      </div>
+
+      <button class="sb-search" id="sb-quick-cmd" type="button" aria-label="快速跳转指令">
+        <span class="sb-search-left">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+            <circle cx="7" cy="7" r="4.5"/>
+            <path d="M10.5 10.5L13.5 13.5"/>
+          </svg>
+          <span>快速跳转…</span>
+        </span>
+        <kbd class="sb-kbd mono">⌘ K</kbd>
+      </button>
+
+      <nav class="sb-nav" aria-label="模块菜单">
+        <div class="sb-group">
+          <div class="sb-group-label">矩阵总览</div>
+          <button class="nav-item active" data-tab="matrix" type="button">
+            <span class="nav-item-main">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round">
+                <rect x="2" y="2" width="5" height="5" rx="1"/>
+                <rect x="9" y="2" width="5" height="5" rx="1"/>
+                <rect x="2" y="9" width="5" height="5" rx="1"/>
+                <rect x="9" y="9" width="5" height="5" rx="1"/>
+              </svg>
+              <span>市场部矩阵</span>
+            </span>
+            <span class="nav-badge nav-badge-muted mono" id="nav-matrix-badge">0</span>
+          </button>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-group-label">内容产线</div>
+          <button class="nav-item" data-tab="geo" type="button">
+            <span class="nav-item-main">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="5.5"/>
+                <path d="M2.8 8h10.4M8 2.5a8.5 8.5 0 0 1 0 11M8 2.5a8.5 8.5 0 0 0 0 11"/>
+              </svg>
+              <span>GEO 引用成果</span>
+            </span>
+            <span class="nav-badge nav-badge-muted mono" id="nav-geo-badge">0</span>
+          </button>
+          <button class="nav-item" data-tab="seo" type="button">
+            <span class="nav-item-main">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M2.5 11.5L6 8l2.5 2.5 5-5.5"/>
+                <path d="M10.5 5h3v3"/>
+              </svg>
+              <span>SEO 笔记矩阵</span>
+            </span>
+            <span class="nav-badge nav-badge-muted mono" id="nav-seo-badge">0</span>
+          </button>
+          <button class="nav-item" data-tab="wechat" type="button">
+            <span class="nav-item-main">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="2.5" y="2.2" width="11" height="11.6" rx="1.4"/>
+                <path d="M5.2 5.8h5.6M5.2 8.4h5.6M5.2 11h3.2"/>
+              </svg>
+              <span>公众号草稿箱</span>
+            </span>
+            <span class="nav-badge mono" id="tab-waiting-badge">0</span>
+          </button>
+        </div>
+
+        <div class="sb-group">
+          <div class="sb-group-label">自动化</div>
+          <button class="nav-item" data-tab="scheduler" type="button">
+            <span class="nav-item-main">
+              <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="8" cy="8" r="5.5"/>
+                <path d="M8 4.8V8l2.2 1.6"/>
+              </svg>
+              <span>自动化与定时任务</span>
+            </span>
+            <span class="nav-badge nav-badge-muted mono" id="tab-sched-badge">0</span>
+          </button>
+        </div>
+      </nav>
+
+      <div class="sb-tools">
+        <button class="sb-tool-btn" id="btn-open-recap" type="button">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 3h10v10H3z"/>
+            <path d="M5.5 6h5M5.5 8.5h5M5.5 11h3"/>
+          </svg>
+          <span>月度大事记</span>
+        </button>
+        <button class="sb-tool-btn" id="btn-open-kpi" type="button">
+          <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M2.5 13h11M4.5 10.5V7.5M8 10.5V4.5M11.5 10.5V6.5"/>
+          </svg>
+          <span>月度 KPI</span>
+        </button>
+      </div>
+
+      <div class="sb-footer">
+        <button class="btn-kill-switch" id="btn-kill-switch" type="button" title="启用后立即暂停所有自动写入与发布">
+          <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round">
+            <path d="M8 2.2v4.6"/>
+            <path d="M4.8 4.4a5.2 5.2 0 1 0 6.4 0"/>
+          </svg>
+          <span id="kill-switch-label">总急停开关：安全</span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- Open Pure White Main Canvas -->
+    <main class="main-canvas">
+      <div class="kill-banner hidden" id="kill-banner" role="alert">
+        <svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M8 1.8l6.2 11.4H1.8L8 1.8z"/>
+          <path d="M8 6.2v3.3M8 11.3h.01"/>
+        </svg>
+        <span><strong>总急停开关已启用（Kill-Switch ON）</strong> — 所有实时发布、推送与写入操作已被硬拦截，仅允许只读巡检与数据刷新。</span>
+        <button class="btn btn-sm btn-banner-reset" id="btn-kill-reset" type="button">解除急停</button>
+      </div>
+
+      <div class="error-banner hidden" id="global-error" role="alert"></div>
+
+      <!-- TAB 1: 市场部矩阵 (Default Landing) -->
+      <section class="tab-panel active" id="panel-matrix">
+        <header class="page-head">
+          <div class="page-head-left">
+            <div class="page-breadcrumb">市场部总控</div>
+            <h1 class="page-title">矩阵号与产能总览</h1>
+            <span class="page-meta" id="matrix-updated-at">等待加载…</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-brand" id="btn-matrix-refresh" type="button">刷新实时数据</button>
+          </div>
+        </header>
+
+        <div class="kpi-ribbon" id="matrix-kpi-strip"></div>
+
+        <div class="cap-grid" id="matrix-capacity-grid"></div>
+
+        <div class="section-block trend-section">
+          <div class="trend-box" id="matrix-trend-box"></div>
+        </div>
+
+        <div class="toolbar toolbar-underline">
+          <div class="u-tabs" id="matrix-group-tabs" role="tablist" aria-label="账号矩阵筛选">
+            <button class="u-tab active" data-mgroup="all" type="button" role="tab">全部账号</button>
+            <button class="u-tab" data-mgroup="geo" type="button" role="tab">GEO 矩阵</button>
+            <button class="u-tab" data-mgroup="seo" type="button" role="tab">SEO 矩阵</button>
+            <button class="u-tab" data-mgroup="wechat" type="button" role="tab">公众号</button>
+            <button class="u-tab" data-mgroup="other" type="button" role="tab">其他</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="matrix-accounts-wrap"></div>
+      </section>
+
+      <!-- TAB 2: GEO 引用成果 -->
+      <section class="tab-panel" id="panel-geo">
+        <header class="page-head">
+          <div class="page-head-left">
+            <div class="page-breadcrumb">内容产线 · GEO</div>
+            <h1 class="page-title">GEO 文章与 AI 引用成果</h1>
+            <span class="page-meta" id="geo-meta">等待加载…</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-brand" id="btn-geo-refresh" type="button">重新核算</button>
+          </div>
+        </header>
+
+        <div class="kpi-ribbon" id="geo-kpi-strip"></div>
+
+        <div class="section-block" id="geo-cadence-wrap"></div>
+
+        <div class="breakdown-grid" id="geo-breakdowns"></div>
+
+        <div class="geo-alert-section" id="geo-gap-alerts"></div>
+
+        <div class="toolbar toolbar-underline">
+          <div class="u-tabs" id="geo-view-tabs" role="tablist" aria-label="GEO 视图切换">
+            <button class="u-tab active" data-gview="cited" type="button" role="tab">被 AI 引用的文章</button>
+            <button class="u-tab" data-gview="ledger" type="button" role="tab">全部已发文章</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="search-field">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="7" cy="7" r="4.5"/>
+              <path d="M10.5 10.5L13.5 13.5"/>
+            </svg>
+            <input class="input search-input" id="geo-search-input" type="search" placeholder="搜索标题 / 平台 / 模型 / 账号…" aria-label="搜索 GEO 文章">
+          </div>
+        </div>
+
+        <div class="table-wrap" id="geo-table-wrap"></div>
+      </section>
+
+      <!-- TAB 3: SEO 笔记与 47 题矩阵 -->
+      <section class="tab-panel" id="panel-seo">
+        <header class="page-head">
+          <div class="page-head-left">
+            <div class="page-breadcrumb">内容产线 · SEO</div>
+            <h1 class="page-title">SEO 笔记与 47 题矩阵</h1>
+            <span class="page-meta" id="seo-meta">等待加载…</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-brand" id="btn-seo-refresh" type="button">刷新实时数据</button>
+          </div>
+        </header>
+
+        <div class="kpi-ribbon" id="seo-kpi-strip"></div>
+
+        <div class="pipeline-split" id="seo-pipelines-strip"></div>
+
+        <div class="toolbar toolbar-underline">
+          <div class="u-tabs" id="seo-view-tabs" role="tablist" aria-label="SEO 视图切换">
+            <button class="u-tab active" data-sview="notes" type="button" role="tab">笔记产出明细</button>
+            <button class="u-tab" data-sview="accounts" type="button" role="tab">SEO 账号矩阵</button>
+            <button class="u-tab" data-sview="questions" type="button" role="tab">47 题覆盖矩阵</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="pill-group" id="seo-platform-filter" role="group" aria-label="平台筛选">
+            <button class="filter-pill active" data-splat="all" type="button">全部平台</button>
+            <button class="filter-pill" data-splat="xiaohongshu" type="button">小红书</button>
+            <button class="filter-pill" data-splat="douyin" type="button">抖音</button>
+          </div>
+          <div class="search-field">
+            <svg viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+              <circle cx="7" cy="7" r="4.5"/>
+              <path d="M10.5 10.5L13.5 13.5"/>
+            </svg>
+            <input class="input search-input" id="seo-search-input" type="search" placeholder="搜索笔记 / 账号 / 关键词…" aria-label="搜索 SEO 内容">
+          </div>
+        </div>
+
+        <div id="seo-content-wrap"></div>
+      </section>
+
+      <!-- TAB 4: 公众号草稿箱与话题查重 -->
+      <section class="tab-panel" id="panel-wechat">
+        <header class="page-head">
+          <div class="page-head-left">
+            <div class="page-breadcrumb">内容产线 · 公众号</div>
+            <h1 class="page-title">公众号草稿箱与话题查重</h1>
+            <span class="page-meta" id="wechat-meta">等待加载…</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-brand" id="btn-wechat-sync" type="button">同步最新稿件</button>
+          </div>
+        </header>
+
+        <div class="kpi-ribbon" id="wechat-kpi-strip"></div>
+
+        <div class="toolbar toolbar-underline">
+          <div class="u-tabs" id="wechat-view-tabs" role="tablist" aria-label="公众号视图切换">
+            <button class="u-tab active" data-wview="drafts" type="button" role="tab">草稿箱预览</button>
+            <button class="u-tab" data-wview="topics" type="button" role="tab">话题与查重台账</button>
+            <button class="u-tab" data-wview="hatcher" type="button" role="tab">孵化器近期稿件</button>
+          </div>
+          <div class="toolbar-spacer"></div>
+          <div class="inline-row">
+            <label class="inline-field-label" for="wechat-day-select">批次日期</label>
+            <select class="select select-compact mono" id="wechat-day-select" aria-label="选择批次日期"></select>
+          </div>
+        </div>
+
+        <div id="wechat-content-wrap"></div>
+      </section>
+
+      <!-- TAB 5: 自动化与定时任务 -->
+      <section class="tab-panel" id="panel-scheduler">
+        <header class="page-head">
+          <div class="page-head-left">
+            <div class="page-breadcrumb">自动化</div>
+            <h1 class="page-title">自动化与定时任务</h1>
+            <span class="page-meta">所有定时自动执行的业务任务，支持开关启停或立即补跑</span>
+          </div>
+          <div class="page-head-actions">
+            <button class="btn btn-brand" id="btn-sched-refresh" type="button">刷新状态</button>
+          </div>
+        </header>
+
+        <div class="kpi-ribbon" id="daemon-hero"></div>
+
+        <div class="toolbar toolbar-underline">
+          <div class="u-tabs" id="sched-view-tabs" role="tablist" aria-label="任务视图切换">
+            <button class="u-tab active" data-sched-view="core" type="button" role="tab">核心自动化</button>
+            <button class="u-tab" data-sched-view="system" type="button" role="tab">其他系统定时</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" id="sched-content-wrap"></div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Right Slide-Over Drawer (Ramp #25) -->
+  <div class="modal-backdrop hidden" id="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-card" id="modal-card">
+      <div class="modal-head">
+        <h3 id="modal-title">详情</h3>
+        <button class="btn-icon" id="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-body"></div>
+      <div class="modal-foot" id="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- Floating Dark Ramp Toasts -->
+  <div class="toast-stack" id="toast-stack" aria-live="polite"></div>
+
+  <script src="./assets/showcase.js"></script>
+  <script src="./assets/app-core.js"></script>
+  <script src="./assets/app-delivery.js"></script>
+  <script src="./assets/app-ops.js"></script>
+  <script src="./assets/app-runtime.js"></script>
+</body>
+</html>
